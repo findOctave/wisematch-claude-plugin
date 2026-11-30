@@ -12,7 +12,7 @@
       "name": "wisematch",
       "source": "./",
       "description": "Search in-network licensed mental health providers and show upcoming availability",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "healthcare",
       "homepage": "https://www.wisematch.com"
     }
