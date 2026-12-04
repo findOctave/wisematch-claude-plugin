@@ -6,13 +6,7 @@
   "protocolVersion": "2025-11-25",
   "tools": [
     {
-      "_meta": {},
-      "annotations": {
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Search providers"
-      },
+      "name": "search_providers",
       "description": "Search licensed behavioral health providers by US state, insurance, care type, clinical needs, availability windows, language, and other matching filters. Use this when the user wants to find therapists or medication-management clinicians. Required input is a US state and insurance. Use self_pay when the customer is uninsured. Timezone is inferred from the state when omitted. Defaults are individual therapy and virtual care, searching all upcoming availability (at most 10 slots per provider, 4 providers per page). Virtual matches are statewide: a provider licensed in the requested state can serve the customer elsewhere in that state. For in-person searches only, optional preferredLocation (latitude/longitude) and radiusMiles must be provided together to limit results to nearby clinics. ZIP and city are valid in-person origins: convert a US ZIP centroid or city center to latitude/longitude, and send originZip when a ZIP was used. Do not tell the customer ZIP is unsupported. siteOfCare is VIRTUAL by default, IN_PERSON when asked, or EITHER when the customer chose Either. Pass desiredDate, daysOfWeek, and hourRanges only when the customer named a schedule. Classify every stated criterion in constraints as MUST_HAVE or PREFERENCE. Must-haves stay hard filters; ask before relaxing any of them, then keep the original value and set relaxed=true. Preferences on insurance, gender, availability, populations, and geo are omitted from the hard filter. This search does not filter by budget. The tool is read-only and does not book appointments, cancel care, or change provider data. Results include provider profile fields and that provider's own matching openings. resultCount is the number of provider cards on this page. Empty results mean no matching providers were found. This tool does not render the widget. After the final search in a turn, including any relaxed follow-up searches, call render_provider_results with this result's searchId. Pass providerIds only to show a subset of those providers",
       "inputSchema": {
         "properties": {
@@ -906,40 +900,10 @@
         "additionalProperties": false,
         "description": "Search filters with MCP defaults from the ChatGPT intake flow",
         "title": "McpProviderSearchRequest"
-      },
-      "name": "search_providers",
-      "title": "Search providers"
+      }
     },
     {
-      "_meta": {
-        "ui": {
-          "prefersBorder": false,
-          "resourceUri": "ui://wisematch/provider-results/v36.html"
-        },
-        "openai/outputTemplate": "ui://wisematch/provider-results/v36.html",
-        "openai/widgetAccessible": true,
-        "openai/resultCanProduceWidget": true,
-        "openai/widgetPrefersBorder": false,
-        "openai/widgetCSP": {
-          "resource_domains": [
-            "https://assets.wisematch.com",
-            "https://assets.stage.wisematch.com"
-          ],
-          "redirect_domains": [
-            "https://app.stage.wisematch.com",
-            "https://app.wisematch.com",
-            "https://stage.wisematch.com",
-            "https://www.wisematch.com",
-            "https://wisematch.com"
-          ]
-        }
-      },
-      "annotations": {
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "readOnlyHint": true,
-        "title": "Render provider results"
-      },
+      "name": "render_provider_results",
       "description": "Render the provider-results widget from a search_providers result. Always call search_providers first, then pass its searchId. Optionally pass providerIds to show a subset of that search, in the given order. Do not add provider ids that were not in the search result. Call this once per turn with the final search. Empty results still render the empty widget. This tool only presents cards; it does not search or rank providers. If searchId is expired, call search_providers again",
       "inputSchema": {
         "properties": {
@@ -972,9 +936,7 @@
         "type": "object",
         "description": "Reference to a search_providers snapshot to show in the widget",
         "title": "McpProviderResultsRenderRequest"
-      },
-      "name": "render_provider_results",
-      "title": "Render provider results"
+      }
     }
   ]
 }
