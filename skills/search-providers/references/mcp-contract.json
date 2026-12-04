@@ -1,13 +1,13 @@
 {
-  "capturedAt": "2026-11-13T12:07:43+00:00",
+  "capturedAt": "2026-12-04T12:01:58+00:00",
   "source": "https://pluto.wisematch.com/mcp",
   "serverName": "WiseMatch",
-  "serverVersion": "4.1.6",
+  "serverVersion": "4.2.6",
   "protocolVersion": "2025-11-25",
   "tools": [
     {
       "name": "search_providers",
-      "description": "Search licensed behavioral health providers by US state, insurance, care type, clinical needs, availability windows, language, and other matching filters. Use this when the user wants to find therapists or medication-management clinicians. Required input is a US state and insurance. Use self_pay when the customer is uninsured. Timezone is inferred from the state when omitted. Defaults are individual therapy and virtual care, searching all upcoming availability (at most 6 slots per provider, 4 providers per page). Virtual matches are statewide: a provider licensed in the requested state can serve the customer elsewhere in that state. For in-person searches only, optional preferredLocation (latitude/longitude) and radiusMiles must be provided together to limit results to nearby clinics. ZIP and city are valid in-person origins: convert a US ZIP centroid or city center to latitude/longitude, and send originZip when a ZIP was used. Do not tell the customer ZIP is unsupported. siteOfCare is VIRTUAL by default, IN_PERSON when asked, or EITHER when the customer chose Either. Pass desiredDate, daysOfWeek, and hourRanges only when the customer named a schedule. Classify every stated criterion in constraints as MUST_HAVE or PREFERENCE. Must-haves stay hard filters; ask before relaxing any of them, then keep the original value and set relaxed=true. Preferences on insurance, gender, availability, populations, and geo are omitted from the hard filter. This search does not filter by budget. The tool is read-only and does not book appointments, cancel care, or change provider data. Results include provider profile fields and that provider's own matching openings. resultCount is the number of provider cards on this page. Empty results mean no matching providers were found. When the first search in a turn returns no providers, the conversation response must include a Continue on WiseMatch link on its own line to https://app.wisematch.com/wisematch/start so it opens the WiseMatch Guided Flow in a new browser tab, even if a later search in that turn returns providers. Do not link any other WiseMatch page. This tool does not render the widget. After the final search in a turn, including any relaxed follow-up searches, call render_provider_results with this result's searchId. Pass providerIds only to show a subset of those providers",
+      "description": "Search licensed behavioral health providers by US state, insurance, care type, clinical needs, availability windows, language, and other matching filters. Use this when the user wants to find therapists or medication-management clinicians. Required input is a US state and insurance. Use self_pay when the customer is uninsured. Timezone is inferred from the state when omitted. Defaults are individual therapy and virtual care, searching all upcoming availability (at most 10 slots per provider, 4 providers per page). Virtual matches are statewide: a provider licensed in the requested state can serve the customer elsewhere in that state. For in-person searches only, optional preferredLocation (latitude/longitude) and radiusMiles must be provided together to limit results to nearby clinics. ZIP and city are valid in-person origins: convert a US ZIP centroid or city center to latitude/longitude, and send originZip when a ZIP was used. Do not tell the customer ZIP is unsupported. siteOfCare is VIRTUAL by default, IN_PERSON when asked, or EITHER when the customer chose Either. Pass desiredDate, daysOfWeek, and hourRanges only when the customer named a schedule. Classify every stated criterion in constraints as MUST_HAVE or PREFERENCE. Must-haves stay hard filters; ask before relaxing any of them, then keep the original value and set relaxed=true. Preferences on insurance, gender, availability, populations, and geo are omitted from the hard filter. This search does not filter by budget. The tool is read-only and does not book appointments, cancel care, or change provider data. Results include provider profile fields and that provider's own matching openings. resultCount is the number of provider cards on this page. Empty results mean no matching providers were found. This tool does not render the widget. After the final search in a turn, including any relaxed follow-up searches, call render_provider_results with this result's searchId. Pass providerIds only to show a subset of those providers",
       "inputSchema": {
         "properties": {
           "state": {
@@ -522,6 +522,108 @@
             "title": "Languages",
             "type": "array"
           },
+          "licenseTypes": {
+            "description": "Only return providers holding any of these license designations; empty means no filter",
+            "items": {
+              "description": "Provider license designation; names must match common's DesignationType",
+              "enum": [
+                "DO",
+                "LCMHC",
+                "LCPC",
+                "LCSW",
+                "LCSW_C",
+                "LICSW",
+                "LIMHP",
+                "LMFT",
+                "LMHC",
+                "LMHP",
+                "LMSW",
+                "LPC",
+                "LPCC",
+                "LPC_MHSP",
+                "MD",
+                "NP",
+                "PA",
+                "PHD",
+                "PMHNP",
+                "PSYD"
+              ],
+              "title": "LicenseType",
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Licensetypes",
+            "type": "array"
+          },
+          "degrees": {
+            "description": "Only return providers holding any of these degrees, e.g. PHD or MSW; empty means no filter",
+            "items": {
+              "description": "Provider degree codes stored in the database; names must match the stored values",
+              "enum": [
+                "MSW",
+                "MA",
+                "MS",
+                "MC",
+                "MSN",
+                "PHD",
+                "MED",
+                "PSYD",
+                "OTHER",
+                "MSSW",
+                "DNP",
+                "MPSY",
+                "DSW",
+                "MN",
+                "EDD",
+                "RN",
+                "MD",
+                "BA",
+                "MFT",
+                "DED",
+                "MSSA",
+                "BS",
+                "MSED",
+                "MDIV",
+                "DO",
+                "MPH",
+                "MSS",
+                "SW",
+                "BSN",
+                "DMIN",
+                "MACP",
+                "MHS",
+                "MPA",
+                "MMFT",
+                "BSW",
+                "CSW",
+                "DMFT",
+                "HSP",
+                "MHR",
+                "MRC",
+                "LMSW",
+                "MBBS",
+                "MMH",
+                "MPS",
+                "EDS",
+                "LMFT",
+                "LPC",
+                "MAT",
+                "MBS",
+                "MHC",
+                "MP",
+                "MSCC",
+                "ND",
+                "OD",
+                "OT",
+                "THD"
+              ],
+              "title": "DegreeType",
+              "type": "string"
+            },
+            "maxItems": 56,
+            "title": "Degrees",
+            "type": "array"
+          },
           "siteOfCare": {
             "enum": [
               "VIRTUAL",
@@ -633,7 +735,8 @@
                   "ensora",
                   "grow-therapy",
                   "simple-practice",
-                  "rula"
+                  "rula",
+                  "thriveworks"
                 ],
                 "title": "SupplyPartner",
                 "type": "string"
@@ -700,7 +803,8 @@
                 "enum": [
                   "rightway",
                   "premera",
-                  "internal_testing"
+                  "internal_testing",
+                  "wisematch_website"
                 ],
                 "title": "BookingSource",
                 "type": "string"
