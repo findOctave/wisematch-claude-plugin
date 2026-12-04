@@ -1,4 +1,4 @@
-<img src="assets/logo-blue.png" alt="WiseMatch" width="160">
+<img src=".claude-plugin/icon.png" alt="WiseMatch" width="160">
 
 # WiseMatch plugin for Claude
 

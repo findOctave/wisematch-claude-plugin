@@ -1,7 +1,7 @@
 {
   "name": "wisematch",
   "displayName": "WiseMatch Therapy Search",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Search in-network licensed mental health providers and show upcoming availability",
   "author": {
     "name": "Octave Health Group",
@@ -12,7 +12,7 @@
   "privacyPolicyUrl": "https://www.wisematch.com/privacy",
   "documentationUrl": "https://docs.wisematch.com/mcp/",
   "termsOfServiceUrl": "https://www.wisematch.com/terms",
-  "icon": "./assets/logo-blue.png",
+  "icon": "./.claude-plugin/icon.png",
   "license": "Proprietary",
   "keywords": [
     "mental-health",
