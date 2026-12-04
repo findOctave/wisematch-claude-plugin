@@ -1,4 +1,4 @@
-<img src="assets/logo-blue.png" alt="WiseMatch" width="160">
+<img src=".claude-plugin/icon.png" alt="WiseMatch" width="160">
 
 # WiseMatch plugin for Claude
 
@@ -12,7 +12,7 @@ WiseMatch is owned by Octave Health Group.
 | --- | --- |
 | `.claude-plugin/plugin.json` | Plugin manifest |
 | `.claude-plugin/marketplace.json` | Lets this repo be added as a plugin marketplace |
-| `.mcp.json` | Connects the remote WiseMatch MCP server at `https://pluto.wisematch.com/mcp` |
+| `.mcp.json` | Connects the remote WiseMatch MCP server |
 | `skills/search-providers/SKILL.md` | Conversation flow for collecting filters, searching, and presenting results |
 | `skills/search-providers/references/mcp-contract.json` | Snapshot of both tools' input schemas from `tools/list` |
 The MCP server exposes two read-only tools: `search_providers` and `render_provider_results`.
@@ -34,7 +34,7 @@ For local development, point the marketplace at a checkout instead:
 
 ### Claude Desktop and claude.ai
 
-Install the plugin from this marketplace where plugins are supported (Cowork), or add `https://pluto.wisematch.com/mcp` as a custom connector.
+Install the plugin from this marketplace where plugins are supported (Cowork), or add the WiseMatch MCP server URL from `.mcp.json` as a custom connector.
 
 ## How results are shown
 
@@ -47,6 +47,6 @@ WiseMatch's privacy policy: [https://www.wisematch.com/privacy](https://www.wise
 
 ## Keeping in sync
 
-The skill is adapted from `pluto/pluto/mcp/chatgpt/skills/search-providers/SKILL.md` in the pluto repo, which is the upstream source. The Claude copy differs in its question-tool guidance, its rendering rules for hosts without widgets, and its host-rendering section. The skill never pins the widget URI; it reads `_meta.ui.resourceUri` from `tools/list`.
+The skill never pins the widget URI; it reads `_meta.ui.resourceUri` from `tools/list`.
 
 To refresh the contract snapshot, call `tools/list` on the server and replace `references/mcp-contract.json`. Then bump the plugin version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
