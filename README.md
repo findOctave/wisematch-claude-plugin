@@ -15,7 +15,6 @@ WiseMatch is owned by Octave Health Group.
 | `.mcp.json` | Connects the remote WiseMatch MCP server at `https://pluto.wisematch.com/mcp` |
 | `skills/search-providers/SKILL.md` | Conversation flow for collecting filters, searching, and presenting results |
 | `skills/search-providers/references/mcp-contract.json` | Snapshot of both tools' input schemas from `tools/list` |
-
 The MCP server exposes two read-only tools: `search_providers` and `render_provider_results`.
 
 ## Install
@@ -48,4 +47,6 @@ WiseMatch's privacy policy: [https://www.wisematch.com/privacy](https://www.wise
 
 ## Keeping in sync
 
-The skill is adapted from `pluto/pluto/mcp/chatgpt/skills/search-providers/SKILL.md` in the pluto repo, which is the upstream source. The Claude copy differs only in its question-tool guidance and its rendering rules for hosts without widgets. To refresh the contract snapshot, call `tools/list` on the server and replace `references/mcp-contract.json`.
+The skill is adapted from `pluto/pluto/mcp/chatgpt/skills/search-providers/SKILL.md` in the pluto repo, which is the upstream source. The Claude copy differs in its question-tool guidance, its rendering rules for hosts without widgets, and its host-rendering section. The skill never pins the widget URI; it reads `_meta.ui.resourceUri` from `tools/list`.
+
+To refresh the contract snapshot, call `tools/list` on the server and replace `references/mcp-contract.json`. Then bump the plugin version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.

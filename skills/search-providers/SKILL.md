@@ -13,13 +13,13 @@ This server speaks dual-era MCP. `initialize` negotiates handshake-era `2025-11-
 
 ### Host rendering
 
-The render tool advertises its widget through MCP Apps (`_meta.ui.resourceUri`). Claude Desktop and claude.ai render it inline. Claude Code has no widget surface: there, `render_provider_results` returns only `{"resultCount": N}` as text, so the customer sees nothing unless chat shows the results. Step 8 defines what to do on each host.
+The render tool advertises its widget through MCP Apps (`_meta.ui.resourceUri` in `tools/list`). Read that URI live and never hard-code it; the server versions it and it changes between releases. Claude Desktop and claude.ai render the widget inline, so `render_provider_results` is mandatory there. Claude Code has no widget surface: there, `render_provider_results` returns only `{"resultCount": N}` as text, so the customer sees nothing unless chat shows the results. Step 8 defines what to do on each host.
 
 ## Tool contract and preflight
 
-The audited service is WiseMatch 1.30.0, inspected November 2, 2026. It exposes exactly two read-only tools: `search_providers` and `render_provider_results`; neither books appointments. The render tool references `ui://wisematch/provider-results/v33.html`. There is no provider-name, geocoding, booking, insurance-catalog, or cancellation tool. Resource discovery is for diagnostics, not an extra step in the customer's matching flow.
+The server exposes exactly two read-only tools: `search_providers` and `render_provider_results`; neither books appointments. There is no provider-name, geocoding, booking, insurance-catalog, or cancellation tool. Resource discovery is for diagnostics, not an extra step in the customer's matching flow.
 
-Read [references/mcp-contract.json](references/mcp-contract.json) before constructing a request when the host hides the full schema or when an enum/shape is unclear. It contains both tools' complete input schemas, captured from `tools/list`. A newer live schema takes precedence over this snapshot. Do not infer request schemas from examples of responses or from truncated host descriptions.
+Read [references/mcp-contract.json](references/mcp-contract.json) before constructing a request when the host hides the full schema or when an enum/shape is unclear. It contains both tools' complete input schemas, captured from `tools/list` at the snapshot's `capturedAt` and `serverVersion`. The live `tools/list` schema takes precedence over this snapshot. Do not infer request schemas from examples of responses or from truncated host descriptions.
 
 Before calling either tool, check the planned arguments against the contract for that tool: no unknown top-level fields and no nulls, an explicit timezone, a `desiredDate` whose weekday is in `daysOfWeek`, ordered `hourRanges`, and the coordinate, radius, ZIP, and site-of-care dependencies in Local argument checks. Resolve reference paths relative to this skill directory. Do not send exploratory invalid calls during a customer's search. These checks cannot prove availability, coverage, fit, or that the live schema has not changed.
 
