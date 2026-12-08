@@ -15,7 +15,6 @@ WiseMatch is owned by Octave Health Group.
 | `.mcp.json` | Connects the remote WiseMatch MCP server |
 | `skills/search-providers/SKILL.md` | Conversation flow for collecting filters, searching, and presenting results |
 | `skills/search-providers/references/mcp-contract.json` | Snapshot of both tools' input schemas from `tools/list` |
-
 The MCP server exposes two read-only tools: `search_providers` and `render_provider_results`.
 
 ## Install
@@ -48,4 +47,6 @@ WiseMatch's privacy policy: [https://www.wisematch.com/privacy](https://www.wise
 
 ## Keeping in sync
 
-To refresh the contract snapshot, call `tools/list` on the server and replace `references/mcp-contract.json`.
+The skill never pins the widget URI; it reads `_meta.ui.resourceUri` from `tools/list`.
+
+To refresh the contract snapshot, call `tools/list` on the server and replace `references/mcp-contract.json`. Then bump the plugin version in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.

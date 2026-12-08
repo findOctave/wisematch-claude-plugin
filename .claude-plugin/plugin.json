@@ -1,7 +1,7 @@
 {
   "name": "wisematch",
   "displayName": "WiseMatch Therapy Search",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Search in-network licensed mental health providers and show upcoming availability",
   "author": {
     "name": "Octave Health Group",
