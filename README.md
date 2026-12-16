@@ -12,34 +12,19 @@ WiseMatch is owned by Octave Health Group.
 | --- | --- |
 | `.claude-plugin/plugin.json` | Plugin manifest |
 | `.claude-plugin/marketplace.json` | Lets this repo be added as a plugin marketplace |
-| `.mcp.json` | Connects the remote WiseMatch MCP server |
 | `skills/search-providers/SKILL.md` | Conversation flow for collecting filters, searching, and presenting results |
 | `skills/search-providers/references/mcp-contract.json` | Snapshot of both tools' input schemas from `tools/list` |
-The MCP server exposes two read-only tools: `search_providers` and `render_provider_results`.
 
-## Install
+The plugin connects to the remote WiseMatch MCP server. It exposes two read-only tools: `search_providers` and `render_provider_results`.
 
-### Claude Code
+## Availability
 
-```
-/plugin marketplace add <git-url-of-this-repo>
-/plugin install wisematch@wisematch
-```
-
-For local development, point the marketplace at a checkout instead:
-
-```
-/plugin marketplace add /path/to/wisematch-claude-plugin
-```
-
-### Claude Desktop and claude.ai
-
-Install the plugin from this marketplace where plugins are supported (Cowork), or add the WiseMatch MCP server URL from `.mcp.json` as a custom connector.
+Claude Desktop and claude.ai can use the plugin where plugins are supported (Cowork). Claude Code can use it too.
 
 ## How results are shown
 
 - **Claude Desktop and claude.ai** render the provider results widget inline (MCP Apps, `ui://wisematch/provider-results/...`).
-- **Claude Code** has no widget surface. The skill still calls `render_provider_results`, then shows a markdown table with each provider's name linked to booking, specialties, insurance, and next availability.
+- **Claude Code** has no widget surface. The skill still calls `render_provider_results`, then shows a markdown table with each provider's name, booking page, specialties, insurance, and next availability.
 
 ## Privacy
 
